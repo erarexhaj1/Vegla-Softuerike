@@ -180,4 +180,27 @@ void addProductToCart() {
 
 
 // Pjesa 4
-void checkout();
+void checkout() {
+    // A është shporta bosh?
+    if (cartCount == 0) {
+        cout << "\nShporta juaj është e zbrazët. Shtoni produkte para pagesës.\n";
+        return;
+    }
+
+    // Shfaq totalin përfundimtar
+    cout << "\nTotali përfundimtar: $" << fixed << setprecision(2)
+         << calculateCartTotal() << "\n";
+
+    // Konfirmo blerjen
+    char answer;
+    cout << "Konfirmo blerjen? (y/n): ";
+    cin >> answer;
+
+    if (answer != 'y' && answer != 'Y') {
+        cout << "Blerja u anulua. Shporta juaj u ruajt.\n";
+        return;
+    }
+
+    displayReceipt();   // Shfaq faturën e blerjes
+    cartCount = 0;      // Zbraz shportën
+}
