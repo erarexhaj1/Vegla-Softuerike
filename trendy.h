@@ -1,7 +1,6 @@
-// ============================================================
-//  TRENDY - Dyqan online i veshjeve luksoze (version konsol)
-//  Skedari i përbashkët (header) - përdoret nga të 4 pjesët
-// ============================================================
+// ========================================
+//  TRENDY - Dyqan i veshjeve luksoze (CLI)
+// ========================================
 
 // ---------- Konstantet ----------
 
@@ -23,7 +22,6 @@ struct CartItem {
 };
 
 // ---------- Të dhënat globale ----------
-// Bashke si import ne main
 
 Product products[PRODUCT_COUNT];   // katalogu i dyqanit
 CartItem cart[MAX_CART_ITEMS];     // shporta e blerjeve
@@ -44,19 +42,19 @@ int findProduct(int id)
     return -1;
 }
 
-// TO DO: Duhet me i rregullu emrat e produkteve, njejte si ne app FIGMA
+// Te dhenat e produkteve
 void initializeProducts()
 {
-    products[0] = {1, "Silk Evening Gown",   1250.00};
-    products[1] = {2, "Cashmere Overcoat",   1890.00};
-    products[2] = {3, "Italian Wool Suit",   2200.00};
-    products[3] = {4, "Leather Handbag",      980.00};
-    products[4] = {5, "Designer Silk Scarf",  240.00};
-    products[5] = {6, "Tailored Linen Shirt", 320.00};
-    products[6] = {7, "Suede Ankle Boots",    760.00};
+    products[0] = {1, "Knit Suit",            350.00};
+    products[1] = {2, "Owners Club Hoodie",   205.00};
+    products[2] = {3, "Border Shirt",         235.00};
+    products[3] = {4, "Through Hoodie",       255.00};
+    products[4] = {5, "Jacket Puffy",         300.00};
+    products[5] = {6, "Training Jacket",      210.00};
+    products[6] = {7, "Bum Zipper",           225.00};
 }
 
-// Logoja, u mundova me imitu appin, duhet me i kqyr hapsirat a jane ok ne dalje
+// Logoja
 void displayWelcomeScreen()
 {
     cout << "==========================================\n";
@@ -67,7 +65,7 @@ void displayWelcomeScreen()
 void displayProducts()
 {
     cout << "\n--------------- PRODUKTET ---------------\n";
-    cout << left << setw(5) << "ID" << setw(28) << "Emri" << "Çmimi\n";
+    cout << left << setw(5) << "ID" << setw(28) << "Emri" << "Cmimi\n";
     cout << fixed << setprecision(2);
     for (int i = 0; i < PRODUCT_COUNT; i++)
     {
@@ -76,7 +74,6 @@ void displayProducts()
              << "$" << products[i].price << "\n";
     }
 }
-
 
 // Pjesa 2
 double calculateCartTotal()
@@ -95,7 +92,7 @@ void displayShoppingCart()
 
     if (cartCount == 0)
     {
-        cout << "Shporta juaj është e zbrazët.\n";
+        cout << "Shporta juaj eshte e zbrazet.\n";
         return;
     }
 
@@ -108,7 +105,7 @@ void displayShoppingCart()
     }
 
     cout << "--------------------------------------------\n";
-    cout << "Çmimi total: $" << calculateCartTotal() << "\n";
+    cout << "Cmimi total: $" << calculateCartTotal() << "\n";
 }
 void displayReceipt()
 {
@@ -124,7 +121,7 @@ void displayReceipt()
 
     cout << "--------------------------------------------\n";
     cout << "TOTALI I PAGUAR: $" << calculateCartTotal() << "\n";
-    cout << "Faleminderit që blini në Trendy!\n";
+    cout << "Faleminderit qe blini ne Trendy!\n";
     cout << "============================================\n";
 }
 
@@ -132,21 +129,21 @@ void displayReceipt()
 void displayMainMenu() {
     cout << "\n------------- MENYJA KRYESORE -------------\n";
     cout << "1. Shfaq produktet\n";
-    cout << "2. Shto produkt në shportë\n";
-    cout << "3. Shfaq shportën e blerjeve\n";
+    cout << "2. Shto produkt ne shporte\n";
+    cout << "3. Shfaq shporten e blerjeve\n";
     cout << "4. Pagesa (Checkout)\n";
     cout << "5. Dil\n";
     cout << "-------------------------------------------\n";
 };
 void addProductToCart() {
     if (cartCount >= MAX_CART_ITEMS) {
-        cout << "\nShporta juaj është plot.\n";
+        cout << "\nShporta juaj eshte plot.\n";
         return;
     }
 
     // Fut ID-në e produktit
     int id;
-    cout << "\nFut ID-në e produktit: ";
+    cout << "\nFut ID-ne e produktit: ";
     cin >> id;
 
     int position = findProduct(id);
@@ -157,11 +154,11 @@ void addProductToCart() {
 
     // Fut sasinë
     int quantity;
-    cout << "Fut sasinë: ";
+    cout << "Fut sasine: ";
     cin >> quantity;
 
     if (quantity <= 0) {
-        cout << "Sasia duhet të jetë së paku 1.\n";
+        cout << "Sasia duhet te jete se paku 1.\n";
         return;
     }
 
@@ -174,7 +171,7 @@ void addProductToCart() {
     cart[cartCount].itemPrice = itemPrice;
     cartCount = cartCount + 1;
 
-    cout << quantity << " x " << products[position].name << " u shtua në shportë ($"
+    cout << quantity << " x " << products[position].name << " u shtua ne shporte ($"
          << fixed << setprecision(2) << itemPrice << ").\n";
 }
 
@@ -183,12 +180,12 @@ void addProductToCart() {
 void checkout() {
     // A është shporta bosh?
     if (cartCount == 0) {
-        cout << "\nShporta juaj është e zbrazët. Shtoni produkte para pagesës.\n";
+        cout << "\nShporta juaj eshte e zbrazet. Shtoni produkte para pageses.\n";
         return;
     }
 
     // Shfaq totalin përfundimtar
-    cout << "\nTotali përfundimtar: $" << fixed << setprecision(2)
+    cout << "\nTotali perfundimtar: $" << fixed << setprecision(2)
          << calculateCartTotal() << "\n";
 
     // Konfirmo blerjen
