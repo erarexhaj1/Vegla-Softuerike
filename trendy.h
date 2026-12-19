@@ -129,8 +129,55 @@ void displayReceipt()
 }
 
 // Pjesa 3
-void displayMainMenu();
-void addProductToCart();
+void displayMainMenu() {
+    cout << "\n------------- MENYJA KRYESORE -------------\n";
+    cout << "1. Shfaq produktet\n";
+    cout << "2. Shto produkt në shportë\n";
+    cout << "3. Shfaq shportën e blerjeve\n";
+    cout << "4. Pagesa (Checkout)\n";
+    cout << "5. Dil\n";
+    cout << "-------------------------------------------\n";
+};
+void addProductToCart() {
+    if (cartCount >= MAX_CART_ITEMS) {
+        cout << "\nShporta juaj është plot.\n";
+        return;
+    }
+
+    // Fut ID-në e produktit
+    int id;
+    cout << "\nFut ID-në e produktit: ";
+    cin >> id;
+
+    int position = findProduct(id);
+    if (position == -1) {
+        cout << "Produkti nuk u gjet.\n";
+        return;
+    }
+
+    // Fut sasinë
+    int quantity;
+    cout << "Fut sasinë: ";
+    cin >> quantity;
+
+    if (quantity <= 0) {
+        cout << "Sasia duhet të jetë së paku 1.\n";
+        return;
+    }
+
+    // Llogarit çmimin e artikullit
+    double itemPrice = products[position].price * quantity;
+
+    // Shto artikullin në shportë
+    cart[cartCount].name = products[position].name;
+    cart[cartCount].quantity = quantity;
+    cart[cartCount].itemPrice = itemPrice;
+    cartCount = cartCount + 1;
+
+    cout << quantity << " x " << products[position].name << " u shtua në shportë ($"
+         << fixed << setprecision(2) << itemPrice << ").\n";
+}
+
 
 // Pjesa 4
 void checkout();
