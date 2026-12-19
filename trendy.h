@@ -79,9 +79,54 @@ void displayProducts()
 
 
 // Pjesa 2
-double calculateCartTotal();
-void displayShoppingCart();
-void displayReceipt();
+double calculateCartTotal()
+{
+    double total = 0;
+    for (int i = 0; i < cartCount; i++)
+    {
+        total = total + cart[i].itemPrice;
+    }
+    return total;
+}
+
+void displayShoppingCart()
+{
+    cout << "\n------------ SHPORTA E BLERJEVE ------------\n";
+
+    if (cartCount == 0)
+    {
+        cout << "Shporta juaj është e zbrazët.\n";
+        return;
+    }
+
+    cout << fixed << setprecision(2);
+    for (int i = 0; i < cartCount; i++)
+    {
+        cout << left << setw(28) << cart[i].name
+             << "x" << setw(4) << cart[i].quantity
+             << "$" << cart[i].itemPrice << "\n";
+    }
+
+    cout << "--------------------------------------------\n";
+    cout << "Çmimi total: $" << calculateCartTotal() << "\n";
+}
+void displayReceipt()
+{
+    cout << "\n=========== FATURA E TRENDY ===========\n";
+
+    cout << fixed << setprecision(2);
+    for (int i = 0; i < cartCount; i++)
+    {
+        cout << left << setw(28) << cart[i].name
+             << "x" << setw(4) << cart[i].quantity
+             << "$" << cart[i].itemPrice << "\n";
+    }
+
+    cout << "--------------------------------------------\n";
+    cout << "TOTALI I PAGUAR: $" << calculateCartTotal() << "\n";
+    cout << "Faleminderit që blini në Trendy!\n";
+    cout << "============================================\n";
+}
 
 // Pjesa 3
 void displayMainMenu();
