@@ -18,22 +18,21 @@ Qëllimi i projektit është zbatim i koncepteve të menaxhimit të kodit burimo
 ## Menuja kryesore
 
 ```
-------------- MAIN MENU -------------
-1. Display products
-2. Add product to cart
-3. Display shopping cart
-4. Checkout
-5. Exit
--------------------------------------
+------------- MENYJA KRYESORE -------------
+1. Shfaq produktet
+2. Shto produkt ne shporte
+3. Shfaq shporten e blerjeve
+4. Pagesa (Checkout)
+5. Dil
+-------------------------------------------
 ```
 ## Struktura e projektit
 
 ```
 Trendy/
-├── main.cpp        # ekrani i mirëseardhjes, menuja dhe cikli kryesor i programit
+├── main.cpp        # programi kryesor
 ├── funksionet.h    # produktet, shporta, fatura dhe arka (të gjitha funksionet)
-├── README.md
-└── .gitignore
+└── README.md
 ```
 
 ## Përdorimi
@@ -58,10 +57,10 @@ Trendy/
    g++ vegla.cpp -o vegla
    ```
 
-3. Ekzekutoje:
+3. Ekzekimi (ndryshon sipas sistemit operativ, në rastin tonë Windows):
 
    ```bash
-   ./vegla
+   .\vegla
    ```
 
 Në versionet e S.O. Windows mund të ekzekutohet edhe nga  `vegla.exe`. Projekti mund të hapet edhe në Visual Studio ose VSCode, duke bërë 'run' kodin në  `vegla.cpp`.
