@@ -1,0 +1,12 @@
+# Fajllat exe
+*.exe
+
+# Object files
+*.o
+*.obj
+
+# Debug files
+*.pdb
+
+# VSCode temporary files
+.vscode/
