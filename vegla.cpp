@@ -37,10 +37,10 @@ int main(){
                 checkout();
                 break;
             case 5:
-                cout << "\nFaleminderit që vizituat Trendy. Mirupafshim!\n";
+                cout << "\nFaleminderit qe vizituat Trendy. Mirupafshim!\n";
                 break;
             default:
-                cout << "Opsion i pavlefshëm. Zgjidh 1-5.\n";
+                cout << "Opsion i pavlefshem. Zgjidh 1-5.\n";
         }
     } while (choice != 5);            // DIL
     return 0;
